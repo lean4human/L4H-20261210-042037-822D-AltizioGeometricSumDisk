@@ -24,6 +24,30 @@
           "value": "这一刻画确定了几何和有多少项时，该下界在整个闭圆盘上一致成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed disk includes its entire circle. In particular z = 1 belongs to the disk and the finite-sum expression yields n there, consistent with the explicit convention in §2.",
+        "correspondence": {
+          "conclusion": "The uniform lower bound has exactly the three listed term counts. The biconditional requires the bound for each listed count and its failure at some point of the disk for every other positive count.",
+          "correspondence": "Lean uses the positive natural numbers, Finset.range n, a closed ball in ℂ, complex norms, and a real cast of n. Its ≤ comparison places the lower bound on the left, matching the displayed ≥ comparison.",
+          "definitions": "Section 2 on p. 4 defines the finite geometric sum with exponents from zero through n minus one. Section 3 on p. 9 defines the closed complex disk B centered at 2 with radius 1.",
+          "hypotheses": "The index is a positive integer. For each such index the uniform bound ranges over all complex points whose distance from 2 is at most 1.",
+          "reviewer": "site-review-aQfBVXB4Ykl6DRHmwMwGKCVVXHi7VL6yxHHdkZC3Qm8",
+          "scope": "The target covers the degree classification in the final sentence of Remark 4. The preceding limit and the bound in Remark 3(2) are distinct propositions. Proposition 8 establishes the cases n = 5 and n = 6.",
+          "source_statement": "Altizio, arXiv:2511.03847v1, §4.3 Remark 4 on p. 20, conjectures that the bound holds throughout B exactly for n equal to 5, 6, or 7."
+        },
+        "dependencies": "The frozen Target imports Mathlib for finite sums, natural powers, the complex metric and norm, and real arithmetic. The fixed TrureTuring theorem serves as the cited solution.",
+        "domains": "The outer index is a natural number subject to strict positivity. The inner variable has type ℂ, the summand is a complex power, and the inequality is over real-valued norms and a real cast of the index.",
+        "evidence": {
+          "audit_sha256": "74610ecde3cb6d8f5309516958bac8015691bbfd981867d08fcb463f4b9e215d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1a88181216bb3f7b995dc419200e19c144cde63ee102c5eb969e9e17984f311"
+        },
+        "nonvacuity": "The positive-index range contains 1 and 5, and the disk contains its center 2 and boundary point 1. At z = 1 the inequality is an equality for every eligible index, while at n = 1 and z = 2 it fails.",
+        "preparer": "site-publication-d153ba80bd994f4a442a2d631616306585c34c15",
+        "reviewer": "site-review-aQfBVXB4Ykl6DRHmwMwGKCVVXHi7VL6yxHHdkZC3Qm8",
+        "source_sha256": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d",
+        "target_digest": "a9267907e8158201ef11f6b857a7617a48a4592dcc3d370228b4635a90635222"
+      },
       "source": {
         "authors": [
           "David Altizio"
@@ -34,7 +58,7 @@
         "revision": "d153ba80bd994f4a442a2d631616306585c34c15",
         "sha256": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9267907e8158201ef11f6b857a7617a48a4592dcc3d370228b4635a90635222"
     }
   }
