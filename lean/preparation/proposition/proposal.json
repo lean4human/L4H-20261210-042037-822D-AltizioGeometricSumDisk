@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For which positive integers $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $G_n(z)=\\sum_{k=0}^{n-1}z^k$ for the finite geometric sum, denoted $(z)_n$ in the paper.",
+      "id": "finite-geometric-sum",
+      "lean_fragment": "∑ k ∈ Finset.range n, z ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domain is the closed disk $B=\\{z\\in\\mathbb{C}: |z-2|\\le 1\\}$.",
+      "id": "closed-disk",
+      "lean_fragment": "Metric.closedBall (2 : ℂ) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does the inequality\n$$\n|G_n(z)|\\ge n|z|\n$$\nhold for every $z\\in B$?",
+      "id": "uniform-inequality",
+      "lean_fragment": "∀ z ∈ Metric.closedBall (2 : ℂ) 1, (n : ℝ) * ‖z‖ ≤ ‖∑ k ∈ Finset.range n, z ^ k‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which positive integers $n$ does the inequality\n$$\n|G_n(z)|\\ge n|z|\n$$\nhold for every $z\\in B$? Altizio proposed that it holds exactly for $n\\in\\{5,6,7\\}$.",
+      "id": "classification",
+      "lean_fragment": "∀ z ∈ Metric.closedBall (2 : ℂ) 1, (n : ℝ) * ‖z‖ ≤ ‖∑ k ∈ Finset.range n, z ^ k‖) ↔\n      n = 5 ∨ n = 6 ∨ n = 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d153ba80bd994f4a442a2d631616306585c34c15",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the closed complex disk and the literal finite sum, and expresses an exact classification over all positive term counts.",
+      "credit": "David Altizio proposed the classification and proved the cases of five and six terms. The cited fixed TrureTuring declaration supplies the full formal proof.",
+      "motivation": "Proposition 8 establishes the disk lower bound for five and six terms. Remark 4 asks for the complete classification of positive term counts with this uniform bound.",
+      "statement": "For which positive integers $n$ does the inequality\n$$\n|G_n(z)|\\ge n|z|\n$$\nhold for every $z\\in B$? Altizio proposed that it holds exactly for $n\\in\\{5,6,7\\}$.",
+      "title": "Altizio’s geometric sum bound on a disk"
+    },
+    "zh": {
+      "contribution": "Lean 使用复平面上的闭圆盘与有限幂和，把条件对每个圆盘点成立的项数表达为双向刻画。",
+      "credit": "David Altizio 提出完整刻画并证明五项及六项两例。所引 TrureTuring 固定声明形式化证明两个方向。",
+      "motivation": "命题 8 证明了五项和六项几何和在闭圆盘上的下界。Remark 4 提出对所有满足同一一致下界的正整数项数作完整刻画。",
+      "statement": "哪些正整数 $n$ 使得对每个 $z\\in B$ 都有\n$$\n|G_n(z)|\\ge n|z| \\,?\n$$\nAltizio 猜测，这样的 $n$ 恰为 $5,6,7$。",
+      "title": "Altizio 的圆盘上几何和下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042037-822D-AltizioGeometricSumDisk",
+  "review_scope": {
+    "boundary_cases": "The closed disk includes its entire circle. In particular z = 1 belongs to the disk and the finite-sum expression yields n there, consistent with the explicit convention in §2.",
+    "correspondence": {
+      "conclusion": "The uniform lower bound has exactly the three listed term counts. The biconditional requires the bound for each listed count and its failure at some point of the disk for every other positive count.",
+      "correspondence": "Lean uses the positive natural numbers, Finset.range n, a closed ball in ℂ, complex norms, and a real cast of n. Its ≤ comparison places the lower bound on the left, matching the displayed ≥ comparison.",
+      "definitions": "Section 2 on p. 4 defines the finite geometric sum with exponents from zero through n minus one. Section 3 on p. 9 defines the closed complex disk B centered at 2 with radius 1.",
+      "hypotheses": "The index is a positive integer. For each such index the uniform bound ranges over all complex points whose distance from 2 is at most 1.",
+      "reviewer": "site-review-aQfBVXB4Ykl6DRHmwMwGKCVVXHi7VL6yxHHdkZC3Qm8",
+      "scope": "The target covers the degree classification in the final sentence of Remark 4. The preceding limit and the bound in Remark 3(2) are distinct propositions. Proposition 8 establishes the cases n = 5 and n = 6.",
+      "source_statement": "Altizio, arXiv:2511.03847v1, §4.3 Remark 4 on p. 20, conjectures that the bound holds throughout B exactly for n equal to 5, 6, or 7."
+    },
+    "dependencies": "The frozen Target imports Mathlib for finite sums, natural powers, the complex metric and norm, and real arithmetic. The fixed TrureTuring theorem serves as the cited solution.",
+    "domains": "The outer index is a natural number subject to strict positivity. The inner variable has type ℂ, the summand is a complex power, and the inequality is over real-valued norms and a real cast of the index.",
+    "nonvacuity": "The positive-index range contains 1 and 5, and the disk contains its center 2 and boundary point 1. At z = 1 the inequality is an equality for every eligible index, while at n = 1 and z = 2 it fails.",
+    "preparer": "site-publication-d153ba80bd994f4a442a2d631616306585c34c15",
+    "reviewer": "site-review-aQfBVXB4Ykl6DRHmwMwGKCVVXHi7VL6yxHHdkZC3Qm8",
+    "source_sha256": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d",
+    "target_digest": "a9267907e8158201ef11f6b857a7617a48a4592dcc3d370228b4635a90635222"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Altizio"
+    ],
+    "locator": "arXiv:2511.03847v1, §4.3, Remark 4, p. 20. The sum is defined in §2, p. 4, and the disk in §3, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Altizio proves the bounds for $n=5$ and $n=6$ in Proposition 8. TrureTuring proves the full classification, including sufficiency for $n=7$ and failure at some point of the closed disk for each other positive integer.",
+    "revision": "d153ba80bd994f4a442a2d631616306585c34c15",
+    "sha256": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d"
+  },
+  "source_digest": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d",
+  "sources": {
+    "README.md": {
+      "sha256": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Altizio's classification of the geometric sum bound on the closed disk. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((∀ z ∈ Metric.closedBall (2 : ℂ) 1, (n : ℝ) * ‖z‖ ≤ ‖∑ k ∈ Finset.range n, z ^ k‖) ↔\n      n = 5 ∨ n = 6 ∨ n = 7)\n",
+    "state": "preparing",
+    "target_digest": "a9267907e8158201ef11f6b857a7617a48a4592dcc3d370228b4635a90635222"
+  },
+  "target_id": "proposition"
+}

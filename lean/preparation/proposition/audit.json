@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible index is n = 1. The antecedent excludes n = 0, consistently with the source definition.",
+      "clause": "positive-index",
+      "conclusion": "For every eligible term count the remainder of the target classifies whether the uniform bound holds.",
+      "definitions": "For n above zero, a natural number represents exactly the positive integer term count used by Altizio.",
+      "dependencies": "This restriction uses the outer natural-number binder and the standard strict order in Mathlib.",
+      "hypotheses": "Section 2 explicitly defines the geometric sum for positive integers, matching the condition 0 < n.",
+      "nonvacuity": "The positive range contains the first term count and all three proposed admissible counts.",
+      "quantifiers": "The universal binder ranges over natural n, with strict positivity imposed before the classification.",
+      "scope_and_credit": "Altizio sets the convention in §2 Notation. Remark 4 uses that same index without a new restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At z = 1 each summand is one, so the sum has value n, including the source’s continuation at that point.",
+      "clause": "finite-geometric-sum",
+      "conclusion": "The complex norm in the inequality is applied to the entire sum of complex powers.",
+      "definitions": "The displayed G_n(z) denotes the paper’s (z)_n. Finset.range n gives precisely the exponents from zero to n minus one.",
+      "dependencies": "The expression uses Mathlib finite sums and complex powers of natural exponents.",
+      "hypotheses": "Strict positivity ensures that the range begins with exponent zero and includes the constant summand one.",
+      "nonvacuity": "For n = 1 the range contains k = 0 and the finite sum is the constant one.",
+      "quantifiers": "The sum has a finite binder k ranging from zero to n minus one for each positive n and each complex z.",
+      "scope_and_credit": "The finite-sum convention comes from §2 Notation, p. 4, and is reused in Proposition 8 and Remark 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points of distance exactly 1, including z = 1 and z = 3, are included by the closed-ball relation.",
+      "clause": "closed-disk",
+      "conclusion": "The norm inequality is required throughout this full disk for each index that passes the classification.",
+      "definitions": "Distance from z to the complex center 2 is the modulus of z minus 2. A radius of 1 gives the source’s disk.",
+      "dependencies": "The equivalence uses the standard complex metric and norm behind Mathlib’s Metric.closedBall.",
+      "hypotheses": "Membership in B is the hypothesis on z and includes every point of distance at most 1 from the center.",
+      "nonvacuity": "The complex number 2 belongs to the disk since its distance to itself is zero.",
+      "quantifiers": "For each positive n, the bound quantifies over all z in the closed ball in ℂ.",
+      "scope_and_credit": "The disk definition is Altizio’s display after Theorem 5 in §3, p. 9, recalled in §4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak order allows equality. At the boundary point z = 1 both sides have the real value n.",
+      "clause": "uniform-inequality",
+      "conclusion": "Putting n times the modulus of z on the left of ≤ gives exactly the displayed lower bound for the modulus of the sum.",
+      "definitions": "Both norms are complex moduli. The term count is cast to a real number before multiplying the modulus of z.",
+      "dependencies": "The comparison uses finite complex sums, complex norms, a natural-to-real cast, and the real linear order.",
+      "hypotheses": "The inequality is tested for each z in the closed disk at the given positive term count.",
+      "nonvacuity": "The disk includes the center z = 2. At n = 1 the two sides there are respectively 2 and 1 in Lean order.",
+      "quantifiers": "For a fixed positive n, the inequality is universally quantified over z subject to disk membership.",
+      "scope_and_credit": "Remark 4 opens with this bound, and Proposition 8 establishes it at the two counts five and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An excluded positive count can still attain equality at z = 1. Its proof obligation concerns failure somewhere in the closed disk.",
+      "clause": "classification",
+      "conclusion": "The reverse implication gives the uniform bound for each listed index. The forward implication forces membership and gives an excluded index some disk point where the bound fails.",
+      "definitions": "The three equalities in disjunction are membership of the natural number n in the set {5, 6, 7}.",
+      "dependencies": "The frozen proposition is built with Mathlib alone. The upstream result proves the identical proposition after unfolding claim.",
+      "hypotheses": "Every case uses the same positive term count, finite sum and disk throughout the biconditional.",
+      "nonvacuity": "All three listed counts are positive, and other positive counts exist, including 1. The disk includes its center.",
+      "quantifiers": "The biconditional lies inside the positive-n binder. Its inner universal z-quantifier is confined to the disk-bound side.",
+      "scope_and_credit": "Altizio posed this exact classification in Remark 4 and proved five and six in Proposition 8. The fixed TrureTuring result supplies the full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1a88181216bb3f7b995dc419200e19c144cde63ee102c5eb969e9e17984f311",
+  "repository": "lean4human/L4H-20261210-042037-822D-AltizioGeometricSumDisk",
+  "reviewer_operation": "site-review-aQfBVXB4Ykl6DRHmwMwGKCVVXHi7VL6yxHHdkZC3Qm8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Remark 4 on p. 20 against the frozen README and Target, using §2 Notation on p. 4 and the definition of B in §3 on p. 9. The five clauses cover the positive index, finite sum, closed disk, inequality at every disk point, and both directions of the three-value classification. Proposition 8 on pp. 19–20 supplies the two cases credited to Altizio. The limit in the preceding sentence of Remark 4 and the stronger bound in Remark 3(2) each pose a separate question.",
+  "source_digest": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d",
+  "target_id": "proposition"
+}
