@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042037-822D-AltizioGeometricSumDisk",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which positive integers $n$ does the inequality\n$$\n|G_n(z)|\\ge n|z|\n$$\nhold for every $z\\in B$? Altizio proposed that it holds exactly for $n\\in\\{5,6,7\\}$.",
+          "title": "Altizio’s geometric sum bound on a disk",
+          "value": "The classification identifies every number of terms for which this lower bound holds uniformly on the disk."
+        },
+        "zh": {
+          "statement": "哪些正整数 $n$ 使得对每个 $z\\in B$ 都有\n$$\n|G_n(z)|\\ge n|z| \\,?\n$$\nAltizio 猜测，这样的 $n$ 恰为 $5,6,7$。",
+          "title": "Altizio 的圆盘上几何和下界",
+          "value": "这一刻画确定了几何和有多少项时，该下界在整个闭圆盘上一致成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Altizio"
+        ],
+        "locator": "arXiv:2511.03847v1, §4.3, Remark 4, p. 20. The sum is defined in §2, p. 4, and the disk in §3, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Altizio proves the bounds for $n=5$ and $n=6$ in Proposition 8. TrureTuring proves the full classification, including sufficiency for $n=7$ and failure at some point of the closed disk for each other positive integer.",
+        "revision": "d153ba80bd994f4a442a2d631616306585c34c15",
+        "sha256": "84846046f5d4d78bb95555fea66139f922f1ec141106abd51ac950065bcee53d"
+      },
+      "state": "preparing",
+      "target_digest": "a9267907e8158201ef11f6b857a7617a48a4592dcc3d370228b4635a90635222"
+    }
+  }
 }
